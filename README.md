@@ -43,27 +43,70 @@
 
 ## Полное развёртывание (Linux, macOS, Windows)
 
-### 1. Linux
+### Быстрый способ через `Makefile` (1 команда)
 
-#### Установка системных зависимостей
+[Makefile](./Makefile) сам определяет ОС (Linux `pacman`/`apt`/`dnf`, macOS `brew`, Windows `winget`/`scoop`), подтягивает системные зависимости, создаёт `.venv`, ставит пакет, копирует навык агентам, создаёт профиль студента и запускает тесты:
 
-**Arch Linux / Manjaro / Omarchy:**
+```bash
+mkdir -p ~/Projects && cd ~/Projects
+git clone https://github.com/kanef1/narfu_sto.git safu-docgen
+cd safu-docgen
+
+# Полная установка «под ключ» (системные утилиты + .venv + навыки + профиль + тесты):
+make setup
+```
+
+Если вы работаете **только в Microsoft Word** и не хотите устанавливать LibreOffice/Poppler/Chromium, используйте минимальную установку:
+
+```bash
+make setup-min
+```
+*(В этом режиме собирайте документы с `settings.two_pass_pdf: false` и `--no-lint`, а в Word обновляйте оглавление через `Ctrl+A` → `F9`.)*
+
+> **На Windows** удобнее всего запускать `make` из **Git Bash** (идёт вместе с Git for Windows) или поставить Make одной командой: `winget install ezwinports.make` / `scoop install make`.
+
+#### Основные команды `Makefile`
+
+| Команда | Что делает |
+|---|---|
+| `make help` | Показывает список всех целей |
+| `make setup` | Полная развёртка (`deps` + `install` + `skills` + `profile` + `test`) |
+| `make setup-min` | Только Python/`.venv` + навыки + профиль (без LibreOffice/Poppler) |
+| `make deps` | Ставит системные утилиты (Python, LibreOffice, Poppler, браузер, шрифты) |
+| `make install` | Создаёт `.venv` и ставит `safu-docgen` + `pytest` (`-e ".[dev]"`) |
+| `make skills` | Ставит навык в `~/.agents/skills/` (Antigravity/Codex) и `~/.claude/skills/` (Claude Code) |
+| `make profile` | Создаёт `profile.yaml`, если его ещё нет (`profile-force` перезаписывает) |
+| `make test` | Прогоняет автотесты (`pytest -v`) |
+| `make sample` | Собирает демо-РГР в `_verify/rgr_sample.docx` |
+| `make build SPEC=report.yaml OUT=Out.docx` | Собирает работу из YAML/JSON |
+| `make check FILE=Out.docx` | Проверяет готовый `.docx` по СТО 2026 |
+| `make clean` | Удаляет временные файлы (`distclean` удаляет ещё и `.venv`) |
+
+---
+
+### Ручная установка (если без `make`)
+
+#### 1. Linux
+
+**Системные зависимости:**
+
+*Arch Linux / Manjaro / Omarchy:*
 ```bash
 sudo pacman -S --needed git python libreoffice-fresh poppler chromium ttf-liberation
 ```
 
-**Ubuntu / Debian:**
+*Ubuntu / Debian:*
 ```bash
 sudo apt update
 sudo apt install -y git python3 python3-venv python3-pip libreoffice poppler-utils chromium fonts-liberation
 ```
 
-**Fedora:**
+*Fedora:*
 ```bash
 sudo dnf install -y git python3 libreoffice poppler-utils chromium liberation-fonts
 ```
 
-#### Установка `safu-docgen`
+**Установка `safu-docgen`:**
 
 ```bash
 mkdir -p ~/Projects && cd ~/Projects
@@ -72,7 +115,7 @@ cd safu-docgen
 
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
-.venv/bin/pip install -e .
+.venv/bin/pip install -e ".[dev]"
 
 # Проверка и создание профиля студента
 .venv/bin/safu-docgen init-profile
@@ -86,9 +129,9 @@ ln -sf ~/Projects/safu-docgen/.venv/bin/safu-docgen ~/.local/bin/safu-docgen
 
 ---
 
-### 2. macOS (Apple Silicon / Intel)
+#### 2. macOS (Apple Silicon / Intel)
 
-#### Установка системных зависимостей через [Homebrew](https://brew.sh/)
+**Системные зависимости через [Homebrew](https://brew.sh/):**
 
 ```bash
 brew install git python poppler
@@ -99,7 +142,7 @@ brew install --cask google-chrome
 
 > На macOS `safu-docgen` автоматически находит `/Applications/LibreOffice.app/Contents/MacOS/soffice`, `/opt/homebrew/bin/pdftotext` и `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` — добавлять их вручную в `PATH` не требуется.
 
-#### Установка `safu-docgen`
+**Установка `safu-docgen`:**
 
 ```bash
 mkdir -p ~/Projects && cd ~/Projects
@@ -108,7 +151,7 @@ cd safu-docgen
 
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
-.venv/bin/pip install -e .
+.venv/bin/pip install -e ".[dev]"
 
 # Проверка и создание профиля студента
 .venv/bin/safu-docgen init-profile
@@ -123,9 +166,9 @@ ln -sf ~/Projects/safu-docgen/.venv/bin/safu-docgen ~/.local/bin/safu-docgen
 
 ---
 
-### 3. Windows 10 / 11 (PowerShell)
+#### 3. Windows 10 / 11 (PowerShell)
 
-#### Установка системных зависимостей
+**Системные зависимости:**
 
 Установите [Python 3.10+](https://www.python.org/downloads/) (при установке отметьте **Add python.exe to PATH**), [Git](https://git-scm.com/), [LibreOffice](https://www.libreoffice.org/) и Poppler:
 
@@ -145,7 +188,7 @@ choco install poppler -y
 > Отдельный Chromium на Windows обычно **не нужен** — `safu-docgen` автоматически находит встроенный **Microsoft Edge** (`msedge.exe`) или Google Chrome, а также стандартные пути `C:\Program Files\LibreOffice\program\soffice.exe` и `scoop/shims/pdftotext.exe`.
 > Если Poppler распакован вручную (например, с GitHub `poppler-windows`), укажите путь к `pdftotext.exe` в переменной среды `SAFU_PDFTOTEXT_BIN` или добавьте папку `Library\bin` в `PATH`.
 
-#### Установка `safu-docgen`
+**Установка `safu-docgen`:**
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\Projects" | Out-Null
@@ -155,7 +198,7 @@ Set-Location safu-docgen
 
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\pip.exe install -e .
+.\.venv\Scripts\pip.exe install -e ".[dev]"
 
 # Создание профиля студента
 .\.venv\Scripts\safu-docgen.exe init-profile
@@ -165,18 +208,28 @@ py -m venv .venv
 
 ## Настройка профиля студента
 
-Команда `safu-docgen init-profile` создаёт интерактивный шаблон профиля:
+Команда `make profile` (или `safu-docgen init-profile`) создаёт файл профиля с вашими постоянными реквизитами:
 - **Linux / macOS:** `~/.config/safu-docgen/profile.yaml`
 - **Windows:** `%USERPROFILE%\.config\safu-docgen\profile.yaml`
 
-Заполните в нём ваши постоянные реквизиты один раз:
+Заполните его один раз:
 ```yaml
-student_name: "Иванов Иван Иванович"
-institute: "Высшая школа информационных технологий и автоматизированных систем"
-department: "кафедра прикладной информатики и информационной безопасности"
-direction: "09.03.02 Информационные системы и технологии"
-group: "352412"
-city: "Архангельск"
+title_page:
+  institute: Высшая школа информационных технологий и автоматизированных систем
+  student: Иванов Иван Иванович
+  direction: 09.03.02 Информационные системы и технологии
+  profile: Прикладная информатика
+  course: '3'
+  group: '352412'
+  city: Архангельск
+settings:
+  font_name: Times New Roman
+  font_size_pt: 12
+  line_spacing: 1.5
+  margin_left_cm: 3.0
+  margin_right_cm: 1.5
+  margin_top_cm: 2.0
+  margin_bottom_cm: 2.0
 ```
 После этого при создании новой работы достаточно указать только тип, тему, дисциплину, руководителя и содержимое.
 
@@ -252,6 +305,7 @@ Copy-Item -Recurse -Force "$HOME\Projects\safu-docgen\skills\safu-docgen" "$HOME
 
 ```text
 safu-docgen/
+├── Makefile                    # Авторазвёртка (make setup / make setup-min / make test)
 ├── AGENTS.md                   # Инструкция для Codex CLI / Antigravity
 ├── CLAUDE.md                   # Инструкция для Claude Code
 ├── README.md                   # Документация и развёртывание

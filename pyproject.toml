@@ -14,6 +14,11 @@ dependencies = [
     "Pillow>=10.0.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
 [project.scripts]
 safu-docgen = "safu_docgen.cli:main"
 
