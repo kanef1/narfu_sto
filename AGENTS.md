@@ -4,10 +4,11 @@
 
 ## Как работать с проектом
 
-1. **Прочитайте навык и справочники** внутри репозитория:
+1. **Прочитайте навык, сводку правил и официальный стандарт** внутри репозитория:
    - [skills/safu-docgen/SKILL.md](./skills/safu-docgen/SKILL.md)
    - [skills/safu-docgen/references/yaml_schema.md](./skills/safu-docgen/references/yaml_schema.md)
    - [skills/safu-docgen/references/cto_2026_rules.md](./skills/safu-docgen/references/cto_2026_rules.md)
+   - **Первоисточник стандарта:** [docs/CTO_2026.pdf](./docs/CTO_2026.pdf) — **обязательно сверяйтесь с ним** при оформлении нестандартных элементов (формулы, редкие виды библиографических записей, таблицы, титульные листы Приложения Б, декларация ИИ из Раздела 9), при доработке генератора или при любых сомнениях в трактовке требований. Для быстрого поиска по стандарту можно использовать `pdftotext docs/CTO_2026.pdf - | rg -n "..."`.
 
 2. **Профиль студента**:
    - Генератор автоматически читает профиль из `~/.config/safu-docgen/profile.yaml` (Linux/macOS) или `%USERPROFILE%\.config\safu-docgen\profile.yaml` (Windows).
