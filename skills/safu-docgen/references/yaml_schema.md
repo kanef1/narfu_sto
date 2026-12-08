@@ -65,7 +65,7 @@ sections:
           - ["Значение 1", "Значение 2"]
         units: "В мм"         # опционально
         note: "Примечание"    # опционально
-      - type: figure
+      - type: figure             # рисунки и скриншоты всегда вставляются без рамки
         path: "images/pic.png"   # либо ansi_path: "cap.ansi", либо ansi_text: "..."
         caption: "Подпись рисунка"
         legend: ["a – элемент 1; b – элемент 2"]

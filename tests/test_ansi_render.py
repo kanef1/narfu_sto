@@ -13,7 +13,11 @@ def test_ansi_to_html_preserves_colors():
 
 
 def test_render_ansi_to_png(tmp_path):
+    from PIL import Image
+
     out_png = tmp_path / "term.png"
     size = render_ansi_to_png("\x1b[0;32mworker1 | SUCCESS => pong\x1b[0m\n", out_png)
     assert out_png.exists()
     assert size[0] > 400 and size[1] > 40
+    with Image.open(out_png) as im:
+        assert im.getpixel((0, 0)) == (12, 12, 12)

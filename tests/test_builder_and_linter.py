@@ -1,6 +1,8 @@
 """Интеграционные тесты сборки DOCX и линтера СТО 2026."""
 
 import subprocess
+import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 
 from safu_docgen.builder import build_document
@@ -38,6 +40,53 @@ def test_build_rgr_example_and_lint(tmp_path: Path):
     assert "controller" in pages[1]
     # В списке источников нет двойных точек после сокращений (например Inc..)
     assert "Inc.." not in pages[-1]
+    # В XML рисунков не должно быть рамки (<w:pBdr>)
+    _assert_figures_have_no_pbdr(out_docx)
+
+
+def _assert_figures_have_no_pbdr(docx_path: Path) -> None:
+    w_ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    with zipfile.ZipFile(docx_path) as zf:
+        root = ET.fromstring(zf.read("word/document.xml"))
+    drawings = [p for p in root.iter(f"{{{w_ns}}}p") if p.find(f".//{{{w_ns}}}drawing") is not None]
+    assert drawings, "В тестовом документе ожидался хотя бы один рисунок (<w:drawing>)"
+    for p in drawings:
+        assert p.find(f".//{{{w_ns}}}pBdr") is None, "Вокруг рисунка не должно быть рамки <w:pBdr>"
+
+
+def test_figure_never_adds_border_even_if_legacy_option_passed(tmp_path: Path):
+    from PIL import Image
+
+    img = tmp_path / "pic.png"
+    Image.new("RGB", (200, 100), (10, 80, 140)).save(img)
+
+    yaml_path = tmp_path / "spec.yaml"
+    yaml_path.write_text(
+        "\n".join(
+            [
+                "work_type: lab",
+                "title_page:",
+                '  discipline: "Информатика"',
+                '  topic: "Тест без рамки"',
+                '  supervisor: "Иванов И.И."',
+                "settings:",
+                "  two_pass_pdf: false",
+                "sections:",
+                '  - title: "Раздел"',
+                "    blocks:",
+                '      - "См. рисунок 1."',
+                "      - type: figure",
+                f'        path: "{img.name}"',
+                "        border: true",
+                '        caption: "Тестовый рисунок"',
+            ]
+        ),
+        encoding="utf-8",
+    )
+    spec, base_dir = load_spec(yaml_path)
+    out_docx = tmp_path / "no_border.docx"
+    build_document(spec, base_dir, out_docx, export_pdf=False)
+    _assert_figures_have_no_pbdr(out_docx)
 
 
 def test_build_coursework_example_and_lint(tmp_path: Path):

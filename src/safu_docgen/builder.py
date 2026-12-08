@@ -15,8 +15,8 @@ from typing import Any
 import docx
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement, parse_xml
-from docx.oxml.ns import nsdecls, qn
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 from PIL import Image
 
@@ -183,18 +183,6 @@ def _render_figure(
         font_name=font_name,
         keep_with_next=True,
     )
-    if block.get("border"):
-        pPr = p_img._p.get_or_add_pPr()
-        pPr.append(
-            parse_xml(
-                f'<w:pBdr {nsdecls("w")}>'
-                '<w:top w:val="single" w:sz="4" w:space="4" w:color="000000"/>'
-                '<w:left w:val="single" w:sz="4" w:space="4" w:color="000000"/>'
-                '<w:bottom w:val="single" w:sz="4" w:space="4" w:color="000000"/>'
-                '<w:right w:val="single" w:sz="4" w:space="4" w:color="000000"/>'
-                "</w:pBdr>"
-            )
-        )
     p_img.add_run().add_picture(str(img_path), width=Cm(w_cm))
 
     cap_size = max(10, font_size - 2)

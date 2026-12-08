@@ -131,7 +131,6 @@ def render_ansi_to_png(
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     word-break: break-word;
-    border: 1px solid #2A2A2A;
   }}
 </style>
 </head>
