@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safu-docgen"
+version = "0.1.0"
+description = "Генератор учебных и научных документов САФУ (РГР, курсовые, лабораторные, практика) по требованиям СТО 2026"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-docx>=1.1.0",
+    "PyYAML>=6.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+safu-docgen = "safu_docgen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

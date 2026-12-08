@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Сгенерированные документы и временные файлы сборки
+*.docx
+*.pdf
+*.png
+.safu_cache/
+_verify/
+tmp/
+
+# Системные и IDE-файлы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
