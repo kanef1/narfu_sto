@@ -67,7 +67,7 @@ sudo dnf install -y git python3 libreoffice poppler-utils chromium liberation-fo
 
 ```bash
 mkdir -p ~/Projects && cd ~/Projects
-git clone https://github.com/kanef1/safu-docgen.git
+git clone https://github.com/kanef1/narfu_sto.git safu-docgen
 cd safu-docgen
 
 python3 -m venv .venv
@@ -103,7 +103,7 @@ brew install --cask google-chrome
 
 ```bash
 mkdir -p ~/Projects && cd ~/Projects
-git clone https://github.com/kanef1/safu-docgen.git
+git clone https://github.com/kanef1/narfu_sto.git safu-docgen
 cd safu-docgen
 
 python3 -m venv .venv
@@ -150,7 +150,7 @@ choco install poppler -y
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\Projects" | Out-Null
 Set-Location "$HOME\Projects"
-git clone https://github.com/kanef1/safu-docgen.git
+git clone https://github.com/kanef1/narfu_sto.git safu-docgen
 Set-Location safu-docgen
 
 py -m venv .venv
