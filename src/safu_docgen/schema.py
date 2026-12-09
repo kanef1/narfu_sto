@@ -57,7 +57,7 @@ WORK_TYPE_DEFAULTS: dict[str, dict[str, Any]] = {
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "font_name": "Times New Roman",
-    "font_size_pt": 12,
+    "font_size_pt": 14,
     "line_spacing": 1.5,
     "first_line_indent_cm": 1.25,
     "margin_left_cm": 3.0,

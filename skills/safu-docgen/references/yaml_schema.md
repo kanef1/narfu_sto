@@ -3,6 +3,9 @@
 ```yaml
 work_type: rgr  # rgr | coursework | course_project | lab | practice
 
+settings:        # опционально: по умолчанию Times New Roman, 14 пт, интервал 1.5
+  font_size_pt: 14
+
 title_page:
   # Данные студента, ВШ, направления, группы, курса автоматически берутся из ~/.config/safu-docgen/profile.yaml
   discipline_label: "По модулю"   # По дисциплине / По модулю / По междисциплинарному курсу

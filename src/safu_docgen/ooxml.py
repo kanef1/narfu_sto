@@ -26,7 +26,7 @@ def usable_width_cm(settings: dict[str, Any]) -> float:
 def set_run_font(
     run: Any,
     font_name: str = "Times New Roman",
-    size_pt: float = 12,
+    size_pt: float = 14,
     bold: bool = False,
     italic: bool = False,
     color: tuple[int, int, int] = (0, 0, 0),
@@ -174,7 +174,7 @@ def add_paragraph(
     line_spacing: float = 1.5,
     bold: bool = False,
     italic: bool = False,
-    size_pt: float = 12,
+    size_pt: float = 14,
     font_name: str = "Times New Roman",
     page_break_before: bool = False,
     keep_with_next: bool = False,

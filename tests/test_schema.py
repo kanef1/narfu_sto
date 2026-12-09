@@ -41,3 +41,20 @@ def test_profile_merge(tmp_path: Path):
     assert spec["title_page"]["topic"] == "Тестовая тема"
     assert spec["settings"]["font_size_pt"] == 12
     assert spec["work_type"] == "coursework"
+
+
+def test_default_font_size_is_14(tmp_path: Path):
+    empty_profile = tmp_path / "missing_profile.yaml"
+    spec_file = tmp_path / "work.yaml"
+    spec_file.write_text(
+        yaml.safe_dump(
+            {
+                "work_type": "rgr",
+                "title_page": {"topic": "Тема", "discipline": "Предмет"},
+            },
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+    spec, _ = load_spec(spec_file, profile_path=empty_profile)
+    assert spec["settings"]["font_size_pt"] == 14

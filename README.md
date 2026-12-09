@@ -224,7 +224,7 @@ title_page:
   city: Архангельск
 settings:
   font_name: Times New Roman
-  font_size_pt: 12
+  font_size_pt: 14
   line_spacing: 1.5
   margin_left_cm: 3.0
   margin_right_cm: 1.5
